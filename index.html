@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Mini Social Media Platform</title>
+    <meta name="description"
+        content="A beginner-friendly social media platform with profiles, posts, comments, and likes">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <h1 class="logo">🌟 SocialConnect</h1>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" class="nav-link active" data-page="feed">
+                        <span class="icon">🏠</span> Feed
+                    </a>
+                    <a href="#" class="nav-link" data-page="profile">
+                        <span class="icon">👤</span> Profile
+                    </a>
+                    <a href="#" class="nav-link" data-page="users">
+                        <span class="icon">👥</span> Users
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Login/Register Page -->
+            <div id="authPage" class="page active">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2 class="auth-title">Welcome to SocialConnect</h2>
+                        <p class="auth-subtitle">Connect with friends and share your moments</p>
+
+                        <!-- Login Form -->
+                        <div id="loginForm" class="auth-form active">
+                            <h3>Login</h3>
+                            <input type="text" id="loginUsername" placeholder="Username" class="input-field">
+                            <input type="password" id="loginPassword" placeholder="Password" class="input-field">
+                            <button class="btn-primary" id="loginBtn">Login</button>
+                            <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div id="registerForm" class="auth-form">
+                            <h3>Create Account</h3>
+                            <input type="text" id="registerUsername" placeholder="Username" class="input-field">
+                            <input type="text" id="registerFullName" placeholder="Full Name" class="input-field">
+                            <input type="email" id="registerEmail" placeholder="Email" class="input-field">
+                            <input type="password" id="registerPassword" placeholder="Password" class="input-field">
+                            <textarea id="registerBio" placeholder="Bio (optional)" class="input-field"
+                                rows="3"></textarea>
+                            <button class="btn-primary" id="registerBtn">Register</button>
+                            <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Page -->
+            <div id="feedPage" class="page">
+                <div class="feed-layout">
+                    <!-- Create Post Section -->
+                    <div class="create-post-card">
+                        <h3>What's on your mind?</h3>
+                        <textarea id="postContent" placeholder="Share something..." class="input-field" rows="3"
+                            maxlength="500"></textarea>
+                        <div class="create-post-actions">
+                            <span id="charCount" class="char-count">0 / 500</span>
+                            <button class="btn-primary" id="createPostBtn">Post</button>
+                        </div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="postsContainer" class="posts-container">
+                        <!-- Posts will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar"></div>
+                        <div class="profile-info">
+                            <h2 id="profileName"></h2>
+                            <p id="profileUsername"></p>
+                            <p id="profileBio"></p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="profilePosts">0</span>
+                                    <span class="stat-label">Posts</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="profileFollowers">0</span>
+                                    <span class="stat-label">Followers</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="profileFollowing">0</span>
+                                    <span class="stat-label">Following</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary" id="editProfileBtn">Edit Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- User's Posts -->
+                    <div class="profile-posts">
+                        <h3>My Posts</h3>
+                        <div id="userPostsContainer"></div>
+                    </div>
+                </div>
+
+            
+                <div id="editProfileModal" class="modal">
+                    <div class="modal-content">
+                        <h3>Edit Profile</h3>
+                        <input type="text" id="editFullName" placeholder="Full Name" class="input-field">
+                        <textarea id="editBio" placeholder="Bio" class="input-field" rows="3"></textarea>
+                        <div class="modal-actions">
+                            <button class="btn-primary" id="saveProfileBtn">Save</button>
+                            <button class="btn-secondary" id="cancelEditBtn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="usersPage" class="page">
+                <h2>Discover Users</h2>
+                <div id="usersContainer" class="users-grid">
+ 
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
